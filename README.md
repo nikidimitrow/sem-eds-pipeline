@@ -23,6 +23,7 @@ Reproducible, license-isolated Python pipeline for curating JEOL Analysis Statio
 | `pipeline/05_ml_splits_and_clustering.py` | Zero-leakage 5-fold `StratifiedGroupKFold` by `field_uid`, deterministic geochemical phase-family rules, and unsupervised PCA/HDBSCAN clustering |
 | `pipeline/06_ml_benchmark_and_thinning.py` | Multimodal BSE+EDS benchmark, Leave-One-Date-Out (LODO) cross-date generalization, slice error audit, and Binomial Poisson Thinning stress test |
 | `pipeline/07_train_export_onnx_v01.py` | Trains Poisson-augmented 264-bin EDS classifier + pure-ONNX PCA-20 OOD detector (`opset 15`, `zipmap=False`), verifies `<1e-6` sklearn↔ORT parity, and benchmarks CPU latency |
+| `pipeline/08_train_export_ood_v02.py` | Trains & exports the `v0.2` count-invariant Overdispersed-Poisson (`Negative Binomial`) KL-NMF(24) OOD detector (`55.35 KiB` pure ONNX `opset 15`) with automatic unexplained X-ray peak energy attribution (`peak_energy_keV`) and 1,000-bootstrap zero-shot NIST single-pixel validation |
 
 ## Quickstart
 
@@ -46,11 +47,25 @@ Zero-shot cross-laboratory validation of [`geo-microanalysis/sem-eds-phase-class
 
 ![NIST PGM Cross-Instrument Validation](external_validation/nist_pgm_crosscheck_figure.png)
 
-Full reproducible script & report: [`external_validation/nist_pgm_benchmark.py`](external_validation/nist_pgm_benchmark.py) · [`external_validation/nist_pgm_validation_report.md`](external_validation/nist_pgm_validation_report.md).
+Full reproducible script & report (`v0.1`): [`external_validation/nist_pgm_benchmark.py`](external_validation/nist_pgm_benchmark.py) · [`external_validation/nist_pgm_validation_report.md`](external_validation/nist_pgm_validation_report.md).
+
+### `v0.2` Breakthrough: Count-Invariant Single-Pixel OOD Detection (`Overdispersed-Poisson KL-NMF`)
+
+`v0.1` normalized `log1p`-PCA-20 exploded **1,337×–1,611×** on raw ~648-count single pixels (inverting Chromite to `AUROC = 0.3875`), forcing `8×8` spatial pooling. `v0.2` (`ood_detector_klnmf_nb_v0.2.onnx`, `55.35 KiB` pure ONNX `opset 15`, $\phi^* = 0.00877$ auto-calibrated strictly on 5-fold JEOL OOF) solves single-pixel shot noise from first principles:
+
+- **Flat Count-Invariance:** Median OOF score stays within **`4.40–4.64` (±2.6%)** across a **3,410×** range (`266` to `907,175` counts).
+- **Raw `1×1` Single-Pixel NIST Separation (NO `8×8` pooling, 1,000-bootstrap 95% CI):** Chromite AUROC jumps from `0.3875` → **`1.0000 [1.0000, 1.0000]`** (`100.0%` TPR @ `0.00%` FPR); Chromite+Epoxy jumps from `0.7903` → **`0.9822 [0.9806, 0.9838]`**.
+- **14/14 Certified NIST Standards + Auto Peak Attribution:** `FeS₂ std` (`55.9M` cts) → **`IN_DISTRIBUTION` (`6.89`)**; `13/13` unseen pure/salt standards → **`OOD_HIGH`** (`Cr 5.40`, `Cl 2.64`, `F 0.66`, `Ni 7.50`, `Br 11.88`, `Pt 9.42 keV`).
+- **Blind Single-Pixel Micro-Inclusion Discovery:** Pinpointed an unannotated **Fluorite (`CaF₂`)** grain at `(331, 379)` (`135.97`, **`F Kα 0.660 keV`**), **Pentlandite** at `(29, 273)` (`72.64`, **`Ni Kα 7.500 keV`**), and **Pt–S PGM** at `(401, 301)` (`17.06`, **`Pt Lα 9.420 keV`**).
+- **Pure-Rust Parity:** `7/7` NIST `.msa` probes match [`semeds_core::ood_nb`](https://github.com/nikidimitrow/semeds-core) on OOD tier and `peak_keV`.
+
+![v0.2 Single-Pixel OOD Breakthrough](external_validation/v02_single_pixel_ood_breakthrough.png)
+
+Full `v0.2` training script & report: [`pipeline/08_train_export_ood_v02.py`](pipeline/08_train_export_ood_v02.py) · [`external_validation/v02_single_pixel_ood_report.md`](external_validation/v02_single_pixel_ood_report.md).
 
 ## Related Ecosystem (`geo-microanalysis`)
 
-- **Published ONNX Model (`Apache-2.0`):** [`geo-microanalysis/sem-eds-phase-classifier-v0.1`](https://huggingface.co/geo-microanalysis/sem-eds-phase-classifier-v0.1)
+- **Published ONNX Models (`Apache-2.0`):** [`geo-microanalysis/sem-eds-phase-classifier-v0.2`](https://huggingface.co/geo-microanalysis/sem-eds-phase-classifier-v0.2) · [`v0.1`](https://huggingface.co/geo-microanalysis/sem-eds-phase-classifier-v0.1)
 - **Interactive Browser-Local Demo (`Apache-2.0`):** [`geo-microanalysis/sem-eds-phase-demo`](https://huggingface.co/spaces/geo-microanalysis/sem-eds-phase-demo)
 - **Rust Open-Format Core & Pure-Rust Classifier (`Apache-2.0`):** [`nikidimitrow/semeds-core`](https://github.com/nikidimitrow/semeds-core)
 - **JEOL `.asw`/`.SP3` Lossless Exporter (`GPL-3.0-or-later`):** [`nikidimitrow/jeol-sp3-export`](https://github.com/nikidimitrow/jeol-sp3-export) ([DOI: 10.5281/zenodo.25277275](https://doi.org/10.5281/zenodo.25277275))

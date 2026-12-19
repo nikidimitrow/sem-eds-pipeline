@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-19",
+  "version": "0.2.0",
+  "method": "Overdispersed Poisson (Negative Binomial) KL-NMF(24) Top-4 Positive Deviance",
+  "hyperparams": {
+    "k_nmf": 24,
+    "phi_oof": 0.00877,
+    "q_floor": 0.0002,
+    "n_iter": 12,
+    "top_m": 4
+  },
+  "thresholds_oof_zero_leakage": {
+    "universal_warn_p95": 17.2982,
+    "universal_high_p98": 42.5633,
+    "fast_map_1px_p99": 13.9069
+  },
+  "onnx_artifact": {
+    "filename": "ood_detector_klnmf_nb_v0.2.onnx",
+    "size_kib": 55.35,
+    "numpy_f64_vs_onnx_f32_max_abs": 0.007857,
+    "peak_energy_match_rate": 1.0,
+    "cpu_batch1_ms_median": 0.1821,
+    "nist_512x512_ort_s": 7.476,
+    "nist_us_per_pixel": 28.52
+  },
+  "jeol_oof_count_invariance": [
+    {
+      "thinning_p": 1.0,
+      "median_counts": 907175.0,
+      "v01_median": 0.0163,
+      "v01_p95": 0.0514,
+      "v02_median": 4.561,
+      "v02_p95": 36.548,
+      "v02_p99": 191.654
+    },
+    {
+      "thinning_p": 0.1,
+      "median_counts": 90925.0,
+      "v01_median": 0.1097,
+      "v01_p95": 0.7988,
+      "v02_median": 4.401,
+      "v02_p95": 34.35,
+      "v02_p99": 163.124
+    },
+    {
+      "thinning_p": 0.02,
+      "median_counts": 17989.0,
+      "v01_median": 0.8104,
+      "v01_p95": 5.1098,
+      "v02_median": 4.48,
+      "v02_p95": 25.147,
+      "v02_p99": 106.769
+    },
+    {
+      "thinning_p": 0.005,
+      "median_counts": 4526.0,
+      "v01_median": 4.469,
+      "v01_p95": 16.9035,
+      "v02_median": 4.557,
+      "v02_p95": 14.691,
+      "v02_p99": 53.198
+    },
+    {
+      "thinning_p": 0.002,
+      "median_counts": 1786.0,
+      "v01_median": 9.9703,
+      "v01_p95": 26.2417,
+      "v02_median": 4.644,
+      "v02_p95": 8.995,
+      "v02_p99": 24.997
+    },
+    {
+      "thinning_p": 0.0007,
+      "median_counts": 625.0,
+      "v01_median": 21.7939,
+      "v01_p95": 30.2725,
+      "v02_median": 4.559,
+      "v02_p95": 7.577,
+      "v02_p99": 13.907
+    },
+    {
+      "thinning_p": 0.0003,
+      "median_counts": 266.0,
+      "v01_median": 26.2673,
+      "v01_p95": 34.9455,
+      "v02_median": 4.534,
+      "v02_p95": 6.411,
+      "v02_p99": 8.45
+    }
+  ],
+  "nist_zero_shot_v01_vs_v02": {
+    "1px_chromite_vs_id_auroc_v01": [
+      0.3875,
+      0.3767,
+      0.3977
+    ],
+    "1px_chromite_vs_id_auroc_v02": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "1px_chr_epx_vs_id_auroc_v01": [
+      0.7903,
+      0.7842,
+      0.7962
+    ],
+    "1px_chr_epx_vs_id_auroc_v02": [
+      0.9822,
+      0.9806,
+      0.9838
+    ],
+    "1px_id_fpr_at_p95": 0.0,
+    "1px_chromite_tpr_at_p98": 1.0,
+    "1px_chromite_median_v02": 221.58,
+    "1px_id_median_v02": 4.98,
+    "rois": {
+      "K_Aluminosilicate_Mica": {
+        "score": 4.9,
+        "peak_keV": 2.64
+      },
+      "Ca_Pyroxene_Augite": {
+        "score": 14.99,
+        "peak_keV": 2.64
+      },
+      "Chromite_FeCr2O4": {
+        "score": 1980.69,
+        "peak_keV": 5.4
+      },
+      "Epoxy_Resin_C_Cl": {
+        "score": 118.51,
+        "peak_keV": 1.86
+      },
+      "Pentlandite_3x3": {
+        "score": 208.7,
+        "peak_keV": 5.4
+      },
+      "PGM_PtS_3x3": {
+        "score": 24.9,
+        "peak_keV": 5.4
+      },
+      "Fluorite_CaF2_3x3": {
+        "score": 226.11,
+        "peak_keV": 0.66
+      }
+    },
+    "blind_single_pixel_inclusions": [
+      {
+        "inclusion": "Fluorite_CaF2_blind_discovery",
+        "yx": [
+          331,
+          379
+        ],
+        "expected_line": "F K\u03b1 (0.677 keV)",
+        "v01_1px_pct_vs_id": 24.6,
+        "v02_1px_score": 135.97,
+        "v02_1px_peak_keV": 0.66,
+        "v02_1px_pct_vs_id": 100.0,
+        "v02_1px_above_fast_p99": true
+      },
+      {
+        "inclusion": "Pentlandite_FeNi9S8",
+        "yx": [
+          29,
+          273
+        ],
+        "expected_line": "Ni K\u03b1 (7.478 keV)",
+        "v01_1px_pct_vs_id": 0.03,
+        "v02_1px_score": 72.64,
+        "v02_1px_peak_keV": 7.5,
+        "v02_1px_pct_vs_id": 100.0,
+        "v02_1px_above_fast_p99": true
+      },
+      {
+        "inclusion": "PGM_PtS_inclusion",
+        "yx": [
+          401,
+          301
+        ],
+        "expected_line": "Pt L\u03b1 (9.442 keV)",
+        "v01_1px_pct_vs_id": 1.75,
+        "v02_1px_score": 17.06,
+        "v02_1px_peak_keV": 9.42,
+        "v02_1px_pct_vs_id": 99.98,
+        "v02_1px_above_fast_p99": true
+      }
+    ],
+    "standards_14": [
+      {
+        "standard": "Al std",
+        "counts": 84463464,
+        "v02_nb_top4": 129.58,
+        "v02_nb_mean": 82.18,
+        "v02_status": "OOD_HIGH",
+        "peak_energy_keV": 3.0
+      },
+      {
+        "standard": "C std",
+        "counts": 15637662,
+        "v02_nb_top4": 145.41,
+        "v02_nb_mean": 44.66,
+        "v02_status": "OOD_HIGH",
+        "peak_energy_keV": 1.86
+      },
+      {
+        "standard": "CaF2 std",
+        "counts": 37807972,
+        "v02_nb_top4": 1099.3,
+        "v02_nb_mean": 42.02,
+        "v02_status": "OOD_HIGH",
+        "peak_energy_keV": 0.66
+      },
+      {
+        "standard": "Cr std",
+        "counts": 50657144,
+        "v02_nb_top4": 3406.05,
+        "v02_nb_mean": 141.12,
+        "v02_status": "OOD_HIGH",
+        "peak_energy_keV": 5.4
+      },
+      {
+        "standard": "Fe std",
+        "counts": 47276600,
+        "v02_nb_top4": 279.29,
+        "v02_nb_mean": 24.31,
+        "v02_status": "OOD_HIGH",
+        "peak_energy_keV": 0.6
+      },
+      {
+        "standard": "FeS2 std",
+        "counts": 55882676,
+        "v02_nb_top4": 6.89,
+        "v02_nb_mean": 22.72,
+        "v02_status": "IN_DISTRIBUTION",
+        "peak_energy_keV": 6.54
+      },
+      {
+        "standard": "KBr std",
+        "counts": 60739884,
+        "v02_nb_top4": 1070.87,
+        "v02_nb_mean": 47.12,
+        "v02_status": "OOD_HIGH",
+        "peak_energy_keV": 11.88
+      },
+      {
+        "standard": "Mg std",
+        "counts": 81933200,
+        "v02_nb_top4": 108.66,
+        "v02_nb_mean": 81.43,
+        "v02_status": "OOD_HIGH",
+        "peak_energy_keV": 0.6
+      },
+      {
+        "standard": "MgO std",
+        "counts": 44186856,
+        "v02_nb_top4": 65.72,
+        "v02_nb_mean": 58.74,
+        "v02_status": "OOD_HIGH",
+        "peak_energy_keV": 0.48
+      },
+      {
+        "standard": "NaCl std",
+        "counts": 57599636,
+        "v02_nb_top4": 2078.14,
+        "v02_nb_mean": 140.77,
+        "v02_status": "OOD_HIGH",
+        "peak_energy_keV": 2.64
+      },
+      {
+        "standard": "Ni std",
+        "counts": 48950608,
+        "v02_nb_top4": 1092.54,
+        "v02_nb_mean": 74.65,
+        "v02_status": "OOD_HIGH",
+        "peak_energy_keV": 7.5
+      },
+      {
+        "standard": "Pt std",
+        "counts": 77362264,
+        "v02_nb_top4": 667.48,
+        "v02_nb_mean": 29.87,
+        "v02_status": "OOD_HIGH",
+        "peak_energy_keV": 9.42
+      },
+      {
+        "standard": "Si std",
+        "counts": 80318464,
+        "v02_nb_top4": 115.22,
+        "v02_nb_mean": 60.83,
+        "v02_status": "OOD_HIGH",
+        "peak_energy_keV": 0.72
+      },
+      {
+        "standard": "Ti std",
+        "counts": 54803492,
+        "v02_nb_top4": 136.44,
+        "v02_nb_mean": 23.19,
+        "v02_status": "OOD_HIGH",
+        "peak_energy_keV": 0.48
+      }
+    ]
+  }
+}

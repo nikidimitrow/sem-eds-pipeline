@@ -24,7 +24,7 @@ FORBIDDEN_GPL_IMPORTS = {"rosettasciio", "rsciio", "hyperspy", "exspy"}
 def test_all_pipeline_scripts_compile_and_have_zero_gpl_imports():
     pipe_scripts = sorted(PIPE_DIR.glob("*.py"))
     ext_scripts = sorted(EXT_DIR.glob("*.py"))
-    assert len(pipe_scripts) == 7
+    assert len(pipe_scripts) == 8
     assert len(ext_scripts) >= 1
     for script in pipe_scripts + ext_scripts:
         py_compile.compile(str(script), doraise=True)
@@ -83,3 +83,32 @@ def test_preprocess_and_pure_onnx_pca_ood_parity(tmp_path):
 
     assert np.max(np.abs(ort_mse - sk_mse)) < 1e-5
     assert np.max(np.abs(ort_maha - sk_maha)) < 1e-3
+
+
+def test_v02_klnmf_nb_ood_pure_onnx_parity(tmp_path):
+    spec = importlib.util.spec_from_file_location("ood_v02_mod", PIPE_DIR / "08_train_export_ood_v02.py")
+    mod = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(mod)
+
+    rng = np.random.default_rng(7)
+    # 30 synthetic 264-bin training spectra + 5 unseen-peak probes
+    base = np.full((30, mod.N_BINS), 10.0, dtype=np.float64)
+    base[:, 30:35] += rng.uniform(500.0, 2000.0, size=(30, 5))
+    base[:, 100:105] += rng.uniform(500.0, 2000.0, size=(30, 5))
+    B = mod.fit_kl_nmf_basis(base, k_comp=4)
+
+    probes = base[:5].copy()
+    probes[0, 150:154] += 1500.0  # strong unseen peak around bin 151 (~9.2 keV)
+
+    out_onnx = tmp_path / "ood_v02_test.onnx"
+    mod.export_klnmf_nb_onnx(B, phi=0.01, q_floor=2e-4, n_iter=10, top_m=4, out_path=out_onnx)
+
+    np_top4, np_mean, np_e = mod.score_klnmf_nb(probes, B, phi=0.01, q_floor=2e-4, n_iter=10, top_m=4)
+    sess = ort.InferenceSession(str(out_onnx), providers=["CPUExecutionProvider"])
+    ort_top4, ort_mean, ort_e = sess.run(None, {"eds_binned_counts": probes.astype(np.float32)})
+
+    assert np.max(np.abs(np_top4 - ort_top4)) < 1e-2
+    assert np.max(np.abs(np_mean - ort_mean)) < 1e-2
+    assert np.allclose(np_e, ort_e)
+    assert ort_top4[0] > ort_top4[1] * 5.0
