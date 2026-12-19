@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this pipeline, please cite it using the metadata below."
+type: software
+title: "sem-eds-pipeline: Reproducible Apache-2.0 JEOL SEM-EDS Curation, QA, Poisson-Thinning & ONNX Pipeline"
+version: "0.1.0"
+date-released: "2026-12-19"
+abstract: >-
+  Reproducible, zero-GPL-import Python pipeline that orchestrates an isolated
+  JEOL .asw/.SP3 exporter subprocess across the open-file boundary, scrubs PII,
+  builds lossless int32 Parquet/CSV datasets, performs xraydb calibration drift
+  audits and physics residual scanning, runs zero-leakage field-grouped ML and
+  binomial Poisson thinning benchmarks, and exports lightweight ONNX phase-family
+  classifiers with pure-ONNX PCA-20 OOD detectors.
+authors:
+  - family-names: "Dimitrow"
+    given-names: "Nikolay"
+    alias: "nikidimitrow"
+    orcid: "https://orcid.org/0009-0007-4624-1087"
+repository-code: "https://github.com/nikidimitrow/sem-eds-pipeline"
+license: Apache-2.0
+keywords:
+  - sem-eds
+  - mineralogy
+  - spectroscopy
+  - onnx
+  - out-of-distribution
+  - poisson-thinning
+  - data-curation
+identifiers:
+  - type: url
+    value: "https://huggingface.co/geo-microanalysis/sem-eds-phase-classifier-v0.1"
+    description: "Published Apache-2.0 ONNX phase-family classifier & PCA-20 OOD detector"
+  - type: url
+    value: "https://huggingface.co/collections/geo-microanalysis/jeol-sem-eds-open-microanalysis-stack-6b261089240dc30859478e39"
+    description: "JEOL SEM-EDS Open Microanalysis Stack on Hugging Face"

@@ -1,0 +1,15 @@
+# Apache-2.0 dataset engineering, QA, and residual analysis environment
+# Strictly free of GPL packages; invokes vendor/jeol-sp3-export via isolated subprocess (.venv-exporter).
+numpy>=2.0
+scipy>=1.14
+pandas>=2.2
+pyarrow>=18.0
+pillow>=11.0
+tifffile>=2025.0
+matplotlib>=3.9
+xraydb>=4.5
+datasets>=3.0
+openpyxl>=3.1
+scikit-learn>=1.5
+skl2onnx>=1.17
+onnxruntime>=1.20
