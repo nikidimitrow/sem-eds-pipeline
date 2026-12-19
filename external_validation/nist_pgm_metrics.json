@@ -1,0 +1,358 @@
+{
+  "date": "2026-12-19",
+  "dataset": {
+    "doi": "10.18434/mds2-2471",
+    "title": "SEM/EDS hyperspectral data set from platinum group mineral ore embedded in epoxy",
+    "license": "https://www.nist.gov/open/license",
+    "archive_sha256": "2c81fdde09310d3e2bfcc530094c885de72e1021e2ed6fdf88c9261d9617a162",
+    "cube_shape": [
+      512,
+      512,
+      2048
+    ],
+    "median_counts_per_pixel": 648
+  },
+  "model": "geo-microanalysis/sem-eds-phase-classifier-v0.1",
+  "timing": {
+    "full_512x512_total_s": 7.303,
+    "full_512x512_ort_only_s": 0.661,
+    "ort_us_per_pixel": 2.52,
+    "pooled_8x8_ort_s": 0.0307
+  },
+  "ood_thresholds": {
+    "p95": 0.071394,
+    "p99": 0.154102
+  },
+  "nist_standards": [
+    {
+      "standard": "Al std",
+      "file": "Al std.msa",
+      "n_channels": 4096,
+      "predicted_class": "Felsic_Aluminosilicate",
+      "prob": 0.9997,
+      "recon_mse": 0.7675,
+      "mahalanobis_sq": 132.3,
+      "ood_status": "OOD_HIGH"
+    },
+    {
+      "standard": "C std",
+      "file": "C std.msa",
+      "n_channels": 4096,
+      "predicted_class": "Fe_Ti_C_Oxide_Carbonate",
+      "prob": 0.5287,
+      "recon_mse": 0.1206,
+      "mahalanobis_sq": 83.1,
+      "ood_status": "OOD_WARN"
+    },
+    {
+      "standard": "CaF2 std",
+      "file": "CaF2 std.msa",
+      "n_channels": 4096,
+      "predicted_class": "Phosphate_Apatite",
+      "prob": 0.6693,
+      "recon_mse": 0.2345,
+      "mahalanobis_sq": 20.2,
+      "ood_status": "OOD_HIGH"
+    },
+    {
+      "standard": "Cr std",
+      "file": "Cr std.msa",
+      "n_channels": 4096,
+      "predicted_class": "Cu_Sn_Pb_Oxide_Arsenate",
+      "prob": 0.7145,
+      "recon_mse": 2.8503,
+      "mahalanobis_sq": 210.5,
+      "ood_status": "OOD_HIGH"
+    },
+    {
+      "standard": "Fe std",
+      "file": "Fe std.msa",
+      "n_channels": 4096,
+      "predicted_class": "Fe_Sulfide_Pyrite",
+      "prob": 0.5958,
+      "recon_mse": 0.1771,
+      "mahalanobis_sq": 32.6,
+      "ood_status": "OOD_HIGH"
+    },
+    {
+      "standard": "FeS2 std",
+      "file": "FeS2 std.msa",
+      "n_channels": 4096,
+      "predicted_class": "Fe_Sulfide_Pyrite",
+      "prob": 0.9949,
+      "recon_mse": 0.0935,
+      "mahalanobis_sq": 49.9,
+      "ood_status": "OOD_WARN"
+    },
+    {
+      "standard": "KBr std",
+      "file": "KBr std.msa",
+      "n_channels": 4096,
+      "predicted_class": "Felsic_Aluminosilicate",
+      "prob": 0.9929,
+      "recon_mse": 0.7117,
+      "mahalanobis_sq": 89.6,
+      "ood_status": "OOD_HIGH"
+    },
+    {
+      "standard": "Mg std",
+      "file": "Mg std.msa",
+      "n_channels": 4096,
+      "predicted_class": "Mafic_FeMg_Silicate",
+      "prob": 0.9936,
+      "recon_mse": 0.6794,
+      "mahalanobis_sq": 192.1,
+      "ood_status": "OOD_HIGH"
+    },
+    {
+      "standard": "MgO std",
+      "file": "MgO std.msa",
+      "n_channels": 4096,
+      "predicted_class": "Mafic_FeMg_Silicate",
+      "prob": 0.9848,
+      "recon_mse": 0.315,
+      "mahalanobis_sq": 131.9,
+      "ood_status": "OOD_HIGH"
+    },
+    {
+      "standard": "NaCl std",
+      "file": "NaCl std.msa",
+      "n_channels": 4096,
+      "predicted_class": "BaseMetal_Sulfide_Sulfosalt",
+      "prob": 0.9358,
+      "recon_mse": 2.8395,
+      "mahalanobis_sq": 495.8,
+      "ood_status": "OOD_HIGH"
+    },
+    {
+      "standard": "Ni std",
+      "file": "Ni std.msa",
+      "n_channels": 4096,
+      "predicted_class": "BaseMetal_Sulfide_Sulfosalt",
+      "prob": 0.4576,
+      "recon_mse": 0.4145,
+      "mahalanobis_sq": 709.5,
+      "ood_status": "OOD_HIGH"
+    },
+    {
+      "standard": "Pt std",
+      "file": "Pt std.msa",
+      "n_channels": 4096,
+      "predicted_class": "Au_Ag_Alloy",
+      "prob": 0.9575,
+      "recon_mse": 0.5968,
+      "mahalanobis_sq": 85.3,
+      "ood_status": "OOD_HIGH"
+    },
+    {
+      "standard": "Si std",
+      "file": "Si std.msa",
+      "n_channels": 4096,
+      "predicted_class": "Silica_Quartz",
+      "prob": 0.9719,
+      "recon_mse": 0.2483,
+      "mahalanobis_sq": 119.5,
+      "ood_status": "OOD_HIGH"
+    },
+    {
+      "standard": "Ti std",
+      "file": "Ti std.msa",
+      "n_channels": 4096,
+      "predicted_class": "Accessory_Ti_REE_Silicate",
+      "prob": 0.9876,
+      "recon_mse": 0.3654,
+      "mahalanobis_sq": 116.3,
+      "ood_status": "OOD_HIGH"
+    }
+  ],
+  "nist_rois": [
+    {
+      "roi_name": "K_Aluminosilicate_Mica",
+      "domain": "in_dist",
+      "n_pixels": 1840,
+      "total_counts": 2894242,
+      "roi_pred_class": "Felsic_Aluminosilicate",
+      "roi_prob": 0.728,
+      "roi_recon_mse": 0.058,
+      "roi_mahalanobis_sq": 7.9,
+      "roi_ood_status": "IN_DISTRIBUTION",
+      "single_px_mode_class": "Felsic_Aluminosilicate",
+      "single_px_purity": 0.6207,
+      "single_px_med_mse": 12.41
+    },
+    {
+      "roi_name": "Ca_Pyroxene_Augite",
+      "domain": "in_dist",
+      "n_pixels": 573,
+      "total_counts": 683413,
+      "roi_pred_class": "Mafic_FeMg_Silicate",
+      "roi_prob": 0.9822,
+      "roi_recon_mse": 0.0708,
+      "roi_mahalanobis_sq": 18.4,
+      "roi_ood_status": "IN_DISTRIBUTION",
+      "single_px_mode_class": "Mafic_FeMg_Silicate",
+      "single_px_purity": 0.9232,
+      "single_px_med_mse": 14.33
+    },
+    {
+      "roi_name": "MgFe_Silicate_Pyroxene",
+      "domain": "in_dist",
+      "n_pixels": 3480,
+      "total_counts": 3912848,
+      "roi_pred_class": "Mafic_FeMg_Silicate",
+      "roi_prob": 0.9908,
+      "roi_recon_mse": 0.0719,
+      "roi_mahalanobis_sq": 24.0,
+      "roi_ood_status": "OOD_WARN",
+      "single_px_mode_class": "Mafic_FeMg_Silicate",
+      "single_px_purity": 0.9652,
+      "single_px_med_mse": 15.4
+    },
+    {
+      "roi_name": "Plagioclase_CaAlSiO",
+      "domain": "in_dist",
+      "n_pixels": 141,
+      "total_counts": 133498,
+      "roi_pred_class": "Felsic_Aluminosilicate",
+      "roi_prob": 0.9503,
+      "roi_recon_mse": 0.1769,
+      "roi_mahalanobis_sq": 36.0,
+      "roi_ood_status": "OOD_HIGH",
+      "single_px_mode_class": "Felsic_Aluminosilicate",
+      "single_px_purity": 0.8794,
+      "single_px_med_mse": 17.7
+    },
+    {
+      "roi_name": "Ilmenite_FeTiO",
+      "domain": "in_dist",
+      "n_pixels": 156,
+      "total_counts": 235113,
+      "roi_pred_class": "Fe_Ti_C_Oxide_Carbonate",
+      "roi_prob": 0.9171,
+      "roi_recon_mse": 0.1453,
+      "roi_mahalanobis_sq": 35.7,
+      "roi_ood_status": "OOD_WARN",
+      "single_px_mode_class": "Fe_Ti_C_Oxide_Carbonate",
+      "single_px_purity": 0.8974,
+      "single_px_med_mse": 10.79
+    },
+    {
+      "roi_name": "Epoxy_Resin_C_Cl",
+      "domain": "ood",
+      "n_pixels": 24129,
+      "total_counts": 15239345,
+      "roi_pred_class": "Fe_Ti_C_Oxide_Carbonate",
+      "roi_prob": 0.8133,
+      "roi_recon_mse": 0.2037,
+      "roi_mahalanobis_sq": 114.0,
+      "roi_ood_status": "OOD_HIGH",
+      "single_px_mode_class": "Silica_Quartz",
+      "single_px_purity": 0.434,
+      "single_px_med_mse": 19.99
+    },
+    {
+      "roi_name": "Chromite_FeCr2O4",
+      "domain": "ood",
+      "n_pixels": 5967,
+      "total_counts": 9072206,
+      "roi_pred_class": "Fe_Ti_C_Oxide_Carbonate",
+      "roi_prob": 0.9292,
+      "roi_recon_mse": 1.5367,
+      "roi_mahalanobis_sq": 91.5,
+      "roi_ood_status": "OOD_HIGH",
+      "single_px_mode_class": "Fe_Ti_C_Oxide_Carbonate",
+      "single_px_purity": 0.9551,
+      "single_px_med_mse": 12.66
+    },
+    {
+      "roi_name": "Pentlandite_3x3_29_273",
+      "domain": "ood_micro",
+      "n_pixels": 9,
+      "total_counts": 8549,
+      "roi_pred_class": "Fe_Ti_C_Oxide_Carbonate",
+      "roi_prob": 0.5651,
+      "roi_recon_mse": 2.6185,
+      "roi_mahalanobis_sq": 276.0,
+      "roi_ood_status": "OOD_HIGH",
+      "single_px_mode_class": "Fe_Sulfide_Pyrite",
+      "single_px_purity": 0.3333,
+      "single_px_med_mse": 19.44
+    },
+    {
+      "roi_name": "PGM_PtS_3x3_401_301",
+      "domain": "ood_micro",
+      "n_pixels": 9,
+      "total_counts": 13715,
+      "roi_pred_class": "Mafic_FeMg_Silicate",
+      "roi_prob": 0.9446,
+      "roi_recon_mse": 1.5723,
+      "roi_mahalanobis_sq": 27.5,
+      "roi_ood_status": "OOD_HIGH",
+      "single_px_mode_class": "Mafic_FeMg_Silicate",
+      "single_px_purity": 0.6667,
+      "single_px_med_mse": 12.89
+    }
+  ],
+  "rust_semeds_core_parity": [
+    {
+      "probe": "NIST_FeS2_std",
+      "class": "Fe_Sulfide_Pyrite",
+      "py_prob": 0.9949,
+      "rust_prob": 0.9949,
+      "py_mse": 0.0935,
+      "rust_mse": 0.0935,
+      "ood": "OOD_WARN",
+      "exact_4dec_match": true
+    },
+    {
+      "probe": "NIST_Pt_std",
+      "class": "Au_Ag_Alloy",
+      "py_prob": 0.9575,
+      "rust_prob": 0.9575,
+      "py_mse": 0.5968,
+      "rust_mse": 0.5968,
+      "ood": "OOD_HIGH",
+      "exact_4dec_match": true
+    },
+    {
+      "probe": "NIST_Cr_std",
+      "class": "Cu_Sn_Pb_Oxide_Arsenate",
+      "py_prob": 0.7145,
+      "rust_prob": 0.7145,
+      "py_mse": 2.8503,
+      "rust_mse": 2.8503,
+      "ood": "OOD_HIGH",
+      "exact_4dec_match": true
+    },
+    {
+      "probe": "NIST_Augite_ROI",
+      "class": "Mafic_FeMg_Silicate",
+      "py_prob": 0.9822,
+      "rust_prob": 0.9822,
+      "py_mse": 0.0708,
+      "rust_mse": 0.0708,
+      "ood": "IN_DISTRIBUTION",
+      "exact_4dec_match": true
+    },
+    {
+      "probe": "NIST_Chromite_ROI",
+      "class": "Fe_Ti_C_Oxide_Carbonate",
+      "py_prob": 0.9292,
+      "rust_prob": 0.9292,
+      "py_mse": 1.5367,
+      "rust_mse": 1.5367,
+      "ood": "OOD_HIGH",
+      "exact_4dec_match": true
+    },
+    {
+      "probe": "NIST_K_Mica_ROI",
+      "class": "Felsic_Aluminosilicate",
+      "py_prob": 0.728,
+      "rust_prob": 0.728,
+      "py_mse": 0.058,
+      "rust_mse": 0.058,
+      "ood": "IN_DISTRIBUTION",
+      "exact_4dec_match": true
+    }
+  ]
+}

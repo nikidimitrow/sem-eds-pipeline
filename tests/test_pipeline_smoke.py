@@ -17,13 +17,16 @@ from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
 PIPE_DIR = ROOT / "pipeline"
+EXT_DIR = ROOT / "external_validation"
 FORBIDDEN_GPL_IMPORTS = {"rosettasciio", "rsciio", "hyperspy", "exspy"}
 
 
 def test_all_pipeline_scripts_compile_and_have_zero_gpl_imports():
-    scripts = sorted(PIPE_DIR.glob("*.py"))
-    assert len(scripts) == 7
-    for script in scripts:
+    pipe_scripts = sorted(PIPE_DIR.glob("*.py"))
+    ext_scripts = sorted(EXT_DIR.glob("*.py"))
+    assert len(pipe_scripts) == 7
+    assert len(ext_scripts) >= 1
+    for script in pipe_scripts + ext_scripts:
         py_compile.compile(str(script), doraise=True)
         tree = ast.parse(script.read_text(encoding="utf-8"), filename=str(script))
         for node in ast.walk(tree):
@@ -37,7 +40,14 @@ def test_all_pipeline_scripts_compile_and_have_zero_gpl_imports():
 
 
 def test_no_hardcoded_user_paths_or_personal_emails():
-    for path in list(PIPE_DIR.glob("*.py")) + [ROOT / "README.md", ROOT / "CITATION.cff"]:
+    targets = (
+        list(PIPE_DIR.glob("*.py"))
+        + list(EXT_DIR.glob("*.py"))
+        + list(EXT_DIR.glob("*.md"))
+        + list(EXT_DIR.glob("*.json"))
+        + [ROOT / "README.md", ROOT / "CITATION.cff"]
+    )
+    for path in targets:
         txt = path.read_text(encoding="utf-8")
         assert not re.search(r"[A-Za-z]:\\Users\\", txt), f"Windows user path in {path.name}"
         assert not re.search(r"[\w.+-]+@(?:gmail|yahoo|outlook|abv)\.\w+", txt), f"Email in {path.name}"

@@ -35,6 +35,19 @@ pip install -r requirements.txt
 pytest -q
 ```
 
+## External Cross-Instrument Validation (`NIST PGM`, `doi:10.18434/mds2-2471`)
+
+Zero-shot cross-laboratory validation of [`geo-microanalysis/sem-eds-phase-classifier-v0.1`](https://huggingface.co/geo-microanalysis/sem-eds-phase-classifier-v0.1) + pure-Rust [`semeds-core`](https://github.com/nikidimitrow/semeds-core) on the public **NIST Platinum-Group Mineral ore dataset** (`512 × 512 × 2048` Ripple cube + 14 certified `4096`-channel `eV` standards, acquired 2018 on a 4-SDD detector, `NIST Open License`, zero private data):
+
+- **Throughput:** All `262,144` raw single pixels (`~648` counts/px) classified in **`0.661 s`** CPU ONNX Runtime (`2.52 µs/px`); `8×8` spatial OOD map in **`30.7 ms`**.
+- **Low-Count Generalization:** **`97%`** single-pixel purity on `Mg–Fe Silicate`, **`92%`** on `Augite`, **`88%`** on `Plagioclase`, **`90%`** on `Ilmenite`, and **`0.995`** on NIST certified `FeS₂ std` (`Fe_Sulfide_Pyrite`, `MSE = 0.0935`).
+- **OOD Separation (>20× gap):** Unseen **`Chromite (FeCr₂O₄)`** (`MSE = 1.537`), **`Pt std`** (`MSE = 0.597`, preventing a Platinum-as-Gold `Au_Ag_Alloy` false positive), **`Epoxy`** (`MSE = 0.204`), **`Cr std`** (`2.850`), and **`NaCl std`** (`2.840`) are caught as **`OOD_HIGH`**, while in-distribution NIST silicates (`K-Mica 0.058`, `Augite 0.071`) stay `IN_DISTRIBUTION`.
+- **Pure-Rust Parity:** `6/6` exact 4-decimal match between Python `onnxruntime` and `semeds-core::phase_classifier`.
+
+![NIST PGM Cross-Instrument Validation](external_validation/nist_pgm_crosscheck_figure.png)
+
+Full reproducible script & report: [`external_validation/nist_pgm_benchmark.py`](external_validation/nist_pgm_benchmark.py) · [`external_validation/nist_pgm_validation_report.md`](external_validation/nist_pgm_validation_report.md).
+
 ## Related Ecosystem (`geo-microanalysis`)
 
 - **Published ONNX Model (`Apache-2.0`):** [`geo-microanalysis/sem-eds-phase-classifier-v0.1`](https://huggingface.co/geo-microanalysis/sem-eds-phase-classifier-v0.1)
