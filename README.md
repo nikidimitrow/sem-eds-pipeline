@@ -70,4 +70,5 @@ Full `v0.2` training script & report: [`pipeline/08_train_export_ood_v02.py`](pi
 - **Rust Open-Format Core & Pure-Rust Classifier (`Apache-2.0`):** [`nikidimitrow/semeds-core`](https://github.com/nikidimitrow/semeds-core)
 - **JEOL `.asw`/`.SP3` Lossless Exporter (`GPL-3.0-or-later`):** [`nikidimitrow/jeol-sp3-export`](https://github.com/nikidimitrow/jeol-sp3-export) ([DOI: 10.5281/zenodo.25277275](https://doi.org/10.5281/zenodo.25277275))
 - **Online Converter Space (`GPL-3.0-or-later`):** [`nikidimitrow/jeol-sp3-export`](https://huggingface.co/spaces/nikidimitrow/jeol-sp3-export)
+- **Where to Measure Next (`Apache-2.0`):** [`nikidimitrow/adaptive-gravity-survey`](https://github.com/nikidimitrow/adaptive-gravity-survey) — sampling rules replayed on the `v0.2` NIST ore map ([dataset](https://huggingface.co/datasets/nikidimitrow/adaptive-gravity-survey))
 - **Hugging Face Collection:** [JEOL SEM-EDS Open Microanalysis Stack](https://huggingface.co/collections/geo-microanalysis/jeol-sem-eds-open-microanalysis-stack-6b261089240dc30859478e39)
