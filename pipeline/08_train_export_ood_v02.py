@@ -417,6 +417,7 @@ def main() -> int:
         map_v02[r0:r0 + 32] = s4.reshape(32, 512)
         peak_v02[r0:r0 + 32] = pe.reshape(32, 512)
     dt_v02 = time.perf_counter() - t0
+    np.save(out_val / "v02_ood_map.npy", map_v02)  # input for `gravsurvey replay`
 
     def win_sum(e_lo: float, e_hi: float) -> np.ndarray:
         m = (e_nist >= e_lo) & (e_nist <= e_hi)
